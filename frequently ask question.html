@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frequently Asked Questions</title>
+
+    <!-- ===== Google Fonts ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+
+    <!-- ===== Font Awesome Icons ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ---------- Reset & Base ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        /* ---------- Container ---------- */
+        .faq-container {
+            max-width: 820px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 20, 30, 0.08);
+            padding: 2.5rem 2rem 3rem;
+            align-self: flex-start;
+            transition: box-shadow 0.3s;
+        }
+
+        /* ---------- Header ---------- */
+        .faq-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-header .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 0.75rem;
+        }
+
+        .faq-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .faq-header h1 i {
+            color: #4f46e5;
+            margin-right: 0.4rem;
+        }
+
+        .faq-header p {
+            color: #64748b;
+            font-size: 1.05rem;
+            margin-top: 0.4rem;
+        }
+
+        /* ---------- Search & Filter Bar ---------- */
+        .faq-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2.25rem;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            transition: all 0.3s;
+            outline: none;
+            color: #0f172a;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #4f46e5;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .search-wrapper input:focus+i {
+            color: #4f46e5;
+        }
+
+        /* ---------- Category Filter ---------- */
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.55rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.25s;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .filter-btn.active {
+            background: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30);
+        }
+
+        /* ---------- FAQ List ---------- */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        /* ---------- FAQ Item ---------- */
+        .faq-item {
+            border: 2px solid #eef2f6;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: #ffffff;
+        }
+
+        .faq-item:hover {
+            border-color: #d9e0eb;
+        }
+
+        .faq-item.open {
+            border-color: #4f46e5;
+            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.10);
+        }
+
+        /* ---------- Question ---------- */
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .faq-question:hover {
+            background: #fafbfc;
+        }
+
+        .faq-question .q-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2ff;
+            color: #4f46e5;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .faq-question .q-text {
+            flex: 1;
+        }
+
+        .faq-question .q-category {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 60px;
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        .faq-question .toggle-icon {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+        }
+
+        .faq-item.open .toggle-icon {
+            transform: rotate(180deg);
+            color: #4f46e5;
+        }
+
+        /* ---------- Answer ---------- */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease;
+            padding: 0 1.5rem;
+            color: #334155;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            background: #fafcfe;
+        }
+
+        .faq-answer-inner {
+            padding-bottom: 1.5rem;
+            padding-top: 0.2rem;
+        }
+
+        .faq-answer-inner p {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer-inner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-answer-inner ul {
+            padding-left: 1.5rem;
+            margin: 0.4rem 0 0.6rem;
+        }
+
+        .faq-answer-inner ul li {
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-answer-inner a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted transparent;
+            transition: border-color 0.2s;
+        }
+
+        .faq-answer-inner a:hover {
+            border-color: #4f46e5;
+        }
+
+        /* ---------- No Results ---------- */
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            color: #64748b;
+            display: none;
+        }
+
+        .no-results i {
+            font-size: 2.8rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .no-results h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .no-results p {
+            font-size: 0.95rem;
+        }
+
+        /* ---------- Footer ---------- */
+        .faq-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 2px solid #f1f5f9;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .faq-footer p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .faq-footer .contact-link {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s;
+        }
+
+        .faq-footer .contact-link:hover {
+            color: #4338ca;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 640px) {
+            .faq-container {
+                padding: 1.5rem 1rem 2rem;
+                border-radius: 20px;
+            }
+
+            .faq-header h1 {
+                font-size: 1.7rem;
+            }
+
+            .faq-header p {
+                font-size: 0.95rem;
+            }
+
+            .faq-question {
+                padding: 1rem 1.2rem;
+                font-size: 0.93rem;
+                gap: 0.6rem;
+            }
+
+            .faq-question .q-category {
+                display: none;
+            }
+
+            .faq-answer {
+                padding: 0 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .faq-answer-inner {
+                padding-bottom: 1.2rem;
+            }
+
+            .filter-btn {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .search-wrapper input {
+                font-size: 0.9rem;
+                padding: 0.65rem 1rem 0.65rem 2.6rem;
+            }
+
+            .faq-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .faq-container {
+                padding: 1rem 0.75rem 1.5rem;
+            }
+
+            .faq-question {
+                padding: 0.85rem 1rem;
+                font-size: 0.88rem;
+            }
+
+            .faq-answer {
+                padding: 0 1rem;
+                font-size: 0.85rem;
+            }
+
+            .faq-answer-inner {
+                padding-bottom: 1rem;
+            }
+        }
+
+        /* ---------- Utility: hidden items ---------- */
+        .faq-item.hidden {
+            display: none;
+        }
+
+        /* ---------- Small animation for open ---------- */
+        .faq-item.open .faq-answer {
+            max-height: 600px;
+            /* enough for content */;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="faq-container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="faq-header">
+            <span class="badge"><i class="fas fa-circle-question" style="margin-right:6px;"></i> Help Center</span>
+            <h1><i class="fas fa-comments"></i> Frequently Asked Questions</h1>
+            <p>Quick answers to the most common questions — search or filter to find what you need.</p>
+        </div>
+
+        <!-- ===== TOOLBAR ===== -->
+        <div class="faq-toolbar">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="faqSearch" placeholder="Search questions..." autocomplete="off" />
+            </div>
+            <div class="filter-group" id="filterGroup">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="general">General</button>
+                <button class="filter-btn" data-filter="account">Account</button>
+                <button class="filter-btn" data-filter="billing">Billing</button>
+                <button class="filter-btn" data-filter="technical">Technical</button>
+            </div>
+        </div>
+
+        <!-- ===== FAQ LIST ===== -->
+        <div class="faq-list" id="faqList">
+
+            <!-- Item 1 -->
+            <div class="faq-item" data-category="general">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">What is this platform and who is it for?</span>
+                    <span class="q-category">General</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>This platform is designed for teams and individuals who want to collaborate, share knowledge, and streamline their workflow. Whether you're a startup, a growing business, or a freelancer, our tools help you stay organized and productive.</p>
+                        <p>You can use it for project management, documentation, internal communication, and much more.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="faq-item" data-category="account">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">How do I create an account?</span>
+                    <span class="q-category">Account</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Click the <strong>“Sign Up”</strong> button on the homepage. You can register using your email address and a secure password, or sign up quickly with Google or GitHub.</p>
+                        <p>Once registered, you'll receive a confirmation email to verify your address. After verification, you're all set!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="faq-item" data-category="account">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">I forgot my password — what should I do?</span>
+                    <span class="q-category">Account</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>On the login page, click <strong>“Forgot password?”</strong> Enter the email address associated with your account and we'll send you a password reset link.</p>
+                        <p>If you don't receive the email within a few minutes, check your spam folder or contact our support team.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="faq-item" data-category="billing">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">What payment methods do you accept?</span>
+                    <span class="q-category">Billing</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>We accept all major credit and debit cards (Visa, Mastercard, American Express), as well as PayPal and bank transfers for annual plans.</p>
+                        <p>All payments are processed securely through our PCI-compliant payment gateway.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="faq-item" data-category="billing">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">Can I upgrade or downgrade my plan later?</span>
+                    <span class="q-category">Billing</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Absolutely! You can change your subscription plan at any time from your account dashboard.</p>
+                        <ul>
+                            <li><strong>Upgrading</strong> takes effect immediately and you'll be billed the prorated difference.</li>
+                            <li><strong>Downgrading</strong> will apply at the end of your current billing cycle.</li>
+                        </ul>
+                        <p>No hidden fees or cancellation penalties.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="faq-item" data-category="technical">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">Is my data secure and backed up?</span>
+                    <span class="q-category">Technical</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes. We use industry-standard encryption (AES-256) for data at rest and TLS 1.3 for data in transit. All data is backed up daily to geographically redundant storage.</p>
+                        <p>We also comply with GDPR and CCPA regulations to ensure your privacy rights are protected.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="faq-item" data-category="technical">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">Do you offer an API or integrations?</span>
+                    <span class="q-category">Technical</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes! We provide a powerful REST API that allows you to connect our platform with your existing tools. We also offer native integrations with Slack, Zapier, Google Workspace, and more.</p>
+                        <p>Check our <a href="#">Developer Documentation</a> for detailed guides and API references.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="faq-item" data-category="general">
+                <button class="faq-question" aria-expanded="false">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">How can I contact support if I need help?</span>
+                    <span class="q-category">General</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>You can reach our support team through the following channels:</p>
+                        <ul>
+                            <li><strong>Email:</strong> <a href="mailto:support@example.com">support@example.com</a></li>
+                            <li><strong>Live Chat:</strong> Available 24/7 on our website</li>
+                            <li><strong>Help Center:</strong> Browse our knowledge base for self-service articles</li>
+                        </ul>
+                        <p>We typically respond within 2–4 hours during business days.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== NO RESULTS ===== -->
+        <div class="no-results" id="noResults">
+            <i class="fas fa-magnifying-glass"></i>
+            <h3>No questions found</h3>
+            <p>Try adjusting your search or filter to find what you're looking for.</p>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="faq-footer">
+            <p>Still have questions?</p>
+            <a href="#" class="contact-link"><i class="fas fa-headset"></i> Contact Support</a>
+            <span style="color:#cbd5e1;">|</span>
+            <a href="#" class="contact-link"><i class="fas fa-book"></i> Knowledge Base</a>
+        </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ----- DOM refs -----
+            const faqItems = document.querySelectorAll('.faq-item');
+            const searchInput = document.getElementById('faqSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const noResults = document.getElementById('noResults');
+
+            let activeFilter = 'all';
+            let searchTerm = '';
+
+            // ----- Helper: toggle item -----
+            function toggleItem(item, open) {
+                const btn = item.querySelector('.faq-question');
+                const isOpen = item.classList.contains('open');
+
+                if (typeof open === 'boolean') {
+                    if (open === isOpen) return;
+                    if (open) {
+                        item.classList.add('open');
+                        btn.setAttribute('aria-expanded', 'true');
+                    } else {
+                        item.classList.remove('open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                } else {
+                    // toggle
+                    item.classList.toggle('open');
+                    const nowOpen = item.classList.contains('open');
+                    btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+                }
+            }
+
+            // ----- Close all items -----
+            function closeAll() {
+                faqItems.forEach(item => {
+                    if (item.classList.contains('open')) {
+                        toggleItem(item, false);
+                    }
+                });
+            }
+
+            // ----- Filter & search logic -----
+            function applyFilters() {
+                let visibleCount = 0;
+
+                faqItems.forEach(item => {
+                    const category = item.dataset.category || 'general';
+                    const text = item.querySelector('.q-text')?.textContent?.toLowerCase() || '';
+                    const matchesFilter = activeFilter === 'all' || category === activeFilter;
+                    const matchesSearch = text.includes(searchTerm);
+
+                    const show = matchesFilter && matchesSearch;
+
+                    if (show) {
+                        item.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        item.classList.add('hidden');
+                        // close hidden items so they don't stay open
+                        if (item.classList.contains('open')) {
+                            toggleItem(item, false);
+                        }
+                    }
+                });
+
+                // Show / hide "no results"
+                if (visibleCount === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+
+            // ----- Event: click on question -----
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-question');
+                btn.addEventListener('click', function(e) {
+                    // If item is hidden, do nothing (shouldn't happen but safety)
+                    if (item.classList.contains('hidden')) return;
+
+                    // Optional: close others (accordion mode) — uncomment next line if you want only one open at a time
+                    // closeAll();
+
+                    toggleItem(item);
+                });
+            });
+
+            // ----- Event: search input -----
+            searchInput.addEventListener('input', function() {
+                searchTerm = this.value.trim().toLowerCase();
+                applyFilters();
+            });
+
+            // ----- Event: filter buttons -----
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // update active class
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    activeFilter = this.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            // ----- Keyboard: close on Escape -----
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAll();
+                    searchInput.blur();
+                }
+            });
+
+            // ----- Optional: open first item by default? (uncomment to have first open) -----
+            // if (faqItems.length > 0) {
+            //     toggleItem(faqItems[0], true);
+            // }
+
+        })();
+    </script>
+
+</body>
+</html>
